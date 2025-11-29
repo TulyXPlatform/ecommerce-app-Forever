@@ -17,15 +17,20 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: 18
-
+          
+      # ⚠️ FIX 1: Add working-directory to navigate to the frontend folder
       - name: Install dependencies
         run: npm install
+        working-directory: ./frontend 
 
+      # ⚠️ FIX 1: Add working-directory to navigate to the frontend folder
       - name: Build React app
         run: npm run build
+        working-directory: ./frontend 
 
+      # ⚠️ FIX 2: Change publish_dir from ./build to ./frontend/dist
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./frontend/dist # Must match Vite's output and project structure
